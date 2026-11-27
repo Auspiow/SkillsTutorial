@@ -103,6 +103,13 @@
   padding: 0 25px 0 25px;
 }
 
+.reveal :not(pre) > code {
+  padding: 0.1em 0.3em;
+  border-radius: 0.22em;
+  color: #234E83;
+  background-color: #EAF1FB;
+}
+
 .reveal pre {
   font-size: 20px;
   border-radius: 3mm;
@@ -113,6 +120,8 @@
   border-radius: 3mm;
   padding: 20px;
   line-height: 28px;
+  background-color: #F5F8FC;
+  box-shadow: inset 0 0 0 1px #D5E0EE;
 }
 
 .reveal pre code table {
@@ -185,6 +194,7 @@
   font-weight: 800;
   color: #3B6FB6;
   text-align: center;
+  transform: translateY(-24px);
 }
 
 .reveal .cover h1 {
