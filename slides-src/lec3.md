@@ -151,7 +151,7 @@ This is a paragraph. and:
 
 - 所见即所得的 markdown 编辑器
     - [vscode mpe extension](https://marketplace.visualstudio.com/items?itemName=shd101wyy.markdown-preview-enhanced)：VSCode 的插件，支持实时预览
-    - [Mark Text](https://marktext.app/)：开源 markdown 编辑器
+    - [Mark Text](https://marktext.me/)：开源 markdown 编辑器
     - [obsidian](https://obsidian.md/) 等笔记软件也支持 markdown
     - [Typora](https://typora.io/)：闭源付费(~~也可以免费获得~~)编辑器
       - 注意到前面课程的大佬们都不推荐，但是我**个人**觉得这是一个很不错的软件

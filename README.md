@@ -11,9 +11,9 @@
 | 课程 | 主题 | Slides | PDF |
 | --- | --- | --- | --- |
 | Lec 0 | 课程前瞻 | [Slides](https://slides.auspiow.top/SkillsTutorial/slides/lec0/) | [PDF](https://slides.auspiow.top/SkillsTutorial/pdf/lec0.pdf) |
-| Lec 1 | Git 与 GitHub | TBD | TBD |
-| Lec 2 | Linux 及其工作流 | TBD | TBD |
-| Lec 3 | Markdown 与文档写作 | TBD | TBD |
+| Lec 1 | Git 与 GitHub | [Slides](https://slides.auspiow.top/SkillsTutorial/slides/lec1/) | [PDF](https://slides.auspiow.top/SkillsTutorial/pdf/lec1.pdf) |
+| Lec 2 | Linux 及其工作流 | [Slides](https://slides.auspiow.top/SkillsTutorial/slides/lec2/) | [PDF](https://slides.auspiow.top/SkillsTutorial/pdf/lec2.pdf) |
+| Lec 3 | Markdown 与文档写作 | [Slides](https://slides.auspiow.top/SkillsTutorial/slides/lec3/) | [PDF](https://slides.auspiow.top/SkillsTutorial/pdf/lec3.pdf) |
 | Lec 4 | AI | TBD | TBD |
 
 具体课程安排请参见[课程主页](https://slides.auspiow.top/SkillsTutorial/)。
@@ -44,13 +44,6 @@
    make static                # 导出全部课程的静态网站
    make all                   # 同时导出全部课程的 PDF 和静态网站
    ```
-
-   print 和 static 也可以只处理某一门课程，例如 `make print lec1`。
-   构建会比较源文件、共享图片/字体/CSS 和构建脚本的修改时间，跳过无需更新的产物。
-   共享资源有变化时会重新导出所有课程；强制重新导出可用 `make -B print lec1`。
-
-   PDF 导出会显示 reveal-md 的详细错误日志，并在失败时停止构建，保留上次成功的 PDF。
-   每份 PDF 都需要启动本地服务和 Chromium；为避免默认端口 1948 冲突，构建按顺序执行。
 
 ## 阅读
 
