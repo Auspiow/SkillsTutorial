@@ -142,7 +142,7 @@
 
 .reveal ol {
   display: block;
-  margin: 0 0 28px 2em;
+  margin: 0 15px 28px 3em;
 }
 
 .reveal li {
@@ -202,9 +202,9 @@
 }
 
 .reveal h2 {
-  font-size: 48px;
+  font-size: 38px;
   border-bottom: 2px solid rgb(0, 63, 163);
-  padding-bottom: 20px;
+  padding-bottom: 14px;
 }
 
 .reveal h3 {
@@ -412,8 +412,8 @@ html.print-pdf .reveal pre code {
 
 /* 数学公式 */
 
-.MathJax .math {
-  font-size: 80%;
+.MathJax {
+  font-size: 100%;
 }
 
 .katex {
@@ -457,4 +457,5 @@ html.print-pdf .reveal pre code {
 .reveal blockquote {
   width: 85%;
   margin: var(--r-block-margin) auto;
+  font-style: normal;
 }
