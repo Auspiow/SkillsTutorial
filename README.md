@@ -36,14 +36,17 @@
    npm install
    ```
 
-3. 使用 Makefile：
+3. 使用 Makefile（本地预览与导出）：
 
    ```bash
    make watch lec0            # 实时预览 lec0
-   make print                 # 导出全部课程的 PDF
-   make static                # 导出全部课程的静态网站
+   make print                 # 导出全部课程的 PDF（本地忽略，不入库）
+   make static                # 导出全部课程的静态网站（本地忽略，不入库）
    make all                   # 同时导出全部课程的 PDF 和静态网站
+   make clean                 # 清理本地生成的构建产物
    ```
+
+仓库仅追踪源码（`slides-src/`、`assets/`、`index.html` 等），推送到 `main` 分支后由 GitHub Actions 自动构建全部 Slides 与 PDF 并部署到课程网站。
 
 ## 阅读
 

@@ -27,6 +27,12 @@ jobs:
           node-version: '22'
           cache: npm
 
+      - name: Cache Puppeteer browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/puppeteer
+          key: puppeteer-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
       - name: Install dependencies
         run: npm ci
 
@@ -35,37 +41,31 @@ jobs:
         run: |
           set -euo pipefail
 
-          mkdir -p dist/slides
+          rm -rf dist
+          mkdir -p dist/slides dist/pdf
 
           # Course homepage
           cp index.html dist/
           cp favicon.ico dist/
           cp -a assets dist/
-          cp -a pdf dist/
 
-          # Generate static slides
+          # Generate static slides and PDFs
           for file in slides-src/*.md; do
             [ -f "$file" ] || continue
 
             name="$(basename "$file" .md)"
 
-            npx --no-install reveal-md \
-              "$file" \
-              --static "dist/slides/$name"
+            node scripts/export.mjs static "$file" "dist/slides/$name"
+            node scripts/export.mjs print "$file" "dist/pdf/$name.pdf"
 
-            # Copy fonts needed by exported CSS
-            mkdir -p \
-              "dist/slides/$name/_assets/assets"
-
-            cp -a assets/fonts \
-              "dist/slides/$name/_assets/assets/"
+            test -f "dist/slides/$name/index.html"
+            test -f "dist/slides/$name/_assets/assets/css/slides.css"
+            test -f "dist/slides/$name/_assets/assets/fonts/lxgw-wenkai-screen/font.css"
+            test -s "dist/pdf/$name.pdf"
           done
 
           # Verify expected output
           test -f dist/index.html
-          test -f dist/slides/lec0/index.html
-          test -f dist/slides/lec0/_assets/assets/css/slides.css
-          test -f dist/slides/lec0/_assets/assets/fonts/lxgw-wenkai-screen/font.css
           test -f dist/slides/lec0/_assets/assets/fonts/lxgw-wenkai-screen/screen-000.woff2
 
       - name: Configure SSH
