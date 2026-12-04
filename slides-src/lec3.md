@@ -1,5 +1,5 @@
 ---
-title: 技能拾遗 · Lec 2
+title: 技能拾遗 · Lec 3
 separator: <!--s-->
 verticalSeparator: <!--v-->
 theme: simple
